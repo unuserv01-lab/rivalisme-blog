@@ -1,0 +1,85 @@
+# Decap CMS — RIVALISME.
+# Login pakai GitHub. Hanya collaborator repo unuserv01-lab/rivalisme-blog
+# yang bisa masuk dan mengedit. Simpan = commit ke main -> Vercel deploy.
+backend:
+  name: github
+  repo: unuserv01-lab/rivalisme-blog
+  branch: main
+  base_url: https://rivalisme-blog.vercel.app
+  auth_endpoint: api/auth
+media_folder: assets/uploads
+public_folder: /assets/uploads
+site_url: https://rivalisme-blog.vercel.app
+display_url: https://rivalisme-blog.vercel.app
+logo_url: /logo-mark.svg
+collections:
+  - name: posts
+    label: Tulisan
+    label_singular: Tulisan
+    description: >-
+      Tulis atau edit artikel blog. Simpan untuk menerbitkan (otomatis
+      deploy ke Vercel). Judul bab ditulis "01 / Judul"; tambah " !!"
+      di akhir judul bab yang berjenis kritik (tampil merah). Puisi
+      ditulis di blok ```poem ... ```.
+    folder: posts
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Judul, widget: string }
+      - { name: date, label: Tanggal tampil, widget: string, hint: "Contoh: 25 Nov 2026" }
+      - name: category
+        label: Kategori
+        widget: select
+        options:
+          - { label: "Laboratory — Engineering", value: "Laboratory — Engineering" }
+          - { label: "Atelier — Creative Writing", value: "Atelier — Creative Writing" }
+          - { label: "Atelier — Visual Craft", value: "Atelier — Visual Craft" }
+          - { label: "Thoughts — Philosophy", value: "Thoughts — Philosophy" }
+          - { label: "Ecosystem — Systems", value: "Ecosystem — Systems" }
+      - name: category_class
+        label: Warna kategori
+        widget: select
+        options:
+          - { label: "Laboratory (biru)", value: "cat-lab" }
+          - { label: "Atelier (emas)", value: "cat-atelier" }
+      - { name: description, label: Deskripsi singkat (SEO), widget: string, required: false }
+      - { name: excerpt, label: Ringkasan (untuk daftar arsip), widget: text, required: false }
+      - name: meta
+        label: Baris meta (tanggal / lama baca / jenis)
+        widget: list
+        required: false
+        field: { name: item, label: Item, widget: string }
+      - { name: evolution, label: Evolution Log, widget: text, required: false }
+      - { name: body, label: Isi tulisan, widget: markdown }
+  - name: post_index
+    label: Daftar Tulisan (Arsip)
+    description: >-
+      Daftar yang tampil di Arsip beranda. Setiap kali membuat tulisan
+      baru, tambahkan satu baris di sini dengan slug yang sama seperti
+      nama file tulisannya (tanpa .md).
+    files:
+      - name: index
+        label: Indeks tulisan
+        file: posts.json
+        fields:
+          - name: posts
+            label: Tulisan
+            widget: list
+            fields:
+              - { name: slug, label: Slug (nama file tanpa .md), widget: string }
+              - { name: title, label: Judul, widget: string }
+              - { name: date, label: Tanggal, widget: string }
+              - { name: category, label: Kategori, widget: string }
+              - { name: excerpt, label: Ringkasan, widget: text, required: false }
+  - name: about
+    label: Halaman About
+    description: Isi halaman About (manifesto, prinsip, karakter, penulis).
+    files:
+      - name: about
+        label: Isi About
+        file: content/about.md
+        fields:
+          - { name: title, label: Judul, widget: string }
+          - { name: body, label: Isi, widget: markdown }
