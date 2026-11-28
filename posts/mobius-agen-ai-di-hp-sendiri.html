@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script>try{var __t=localStorage.getItem('rivalisme-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t);}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOBIUS: Agen AI di HP Sendiri — RIVALISME.</title>
+<meta name="description" content="Dua hari membangun personal AI operating layer untuk hackathon Firebase #BuildHybridAI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap-narrow">
+  <p class="back"><a href="../index.html">← Semua tulisan</a> &nbsp; <button class="theme-toggle" id="themeToggle" type="button">☾ Gelap</button></p>
+  <article class="post">
+    <span class="cat-label cat-lab">Laboratory — Engineering</span>
+    <h1>MOBIUS: Agen AI di HP Sendiri</h1>
+    <div class="meta"><span class="read">25 Nov 2026</span><span>4 menit baca</span><span>Build Log</span></div>
+
+    <p>Setiap aplikasi sekarang punya AI sendiri. Tapi tidak ada satu pun yang saling bicara — dan setiap jawaban yang kita dapat itu sifatnya sewaan: data keluar dari HP, dihitung per permintaan, dan berhenti begitu tidak ada internet. MOBIUS adalah taruhan sebaliknya: agen yang tinggal di HP yang sudah kita miliki.</p>
+
+    <p>Saya membangunnya untuk hackathon Firebase #BuildHybridAI, 23 November 2026. Idenya sederhana: HP adalah pusat kendali — memory, izin, dan konteks tinggal di perangkat. AI on-device adalah default; cloud adalah kecerdasan pinjaman, dipakai hanya bila perlu dan bila diizinkan. Bubble yang melayang di layar itu hanya pintu masuk.</p>
+
+    <h2><span class="num">01 /</span> Dua hari, delapan versi</h2>
+    <p>Dalam dua hari MOBIUS sampai ke v7.8: bubble dan chat, planning loop yang menunjukkan langkah kerjanya, skill deterministik berbasis JSON, ActionGate yang menolak mentah-mentah aplikasi sensitif seperti mobile banking, memory dengan TTL, dan fallback OpenRouter bila cloud Google habis kuota. Kuota gratis Gemini waktu itu habis di tengah jalan — 20 request sehari — dan itu justru membuktikan kenapa arsitekturnya begini: tugas sepele tidak boleh menghabiskan kecerdasan semahal tugas berat.</p>
+
+    <h2><span class="num">02 /</span> Satu bug yang menjelaskan segalanya</h2>
+    <p>Auto-scroll tidak pernah jalan di HP saya. Saya kira logikanya yang salah, sampai audit ChatGPT menemukan penyebab sebenarnya: file konfigurasi AccessibilityService tidak mencantumkan <code>canPerformGestures</code>, jadi Android menolak semua gesture yang dikirim aplikasi. Satu baris XML. Semua perbaikan auto-scroll sebelumnya dibangun di atas jalur yang memang ditolak sistem. v7.8 memperbaikinya, plus satu hal yang sama pentingnya: <code>launchApp</code> sekarang memverifikasi — aplikasi benar-benar terlihat di layar — bukan sekadar "tidak crash".</p>
+
+    <h2 class="critique"><span class="num">03 /</span> Yang jujur saja belum terbukti</h2>
+    <p>Cloud sudah terbukti jalan live, dan routing log di aplikasi adalah buktinya: setiap jawaban tercatat mesin mana yang menjawab dan kenapa. Tapi on-device Nano belum pernah jalan di perangkat nyata — HP saya tidak punya AICore, dan laptop belum dites. Kodenya lengkap, buktinya belum ada. Demo hackathon nanti akan jujur soal ini: yang ditunjukkan adalah arsitekturnya, bukan klaim yang tidak bisa dibuktikan.</p>
+
+    <blockquote>AI boleh menentukan bagaimana menyelesaikan masalah, tetapi eksekutor harus bekerja berdasarkan kontrak yang bisa diuji.</blockquote>
+
+    <p>Itu prinsip yang saya pegang dari audit itu. MOBIUS bukan chatbot yang bisa membaca layar — dia runtime agen pribadi: memahami tujuan, tahu kemampuan perangkat, menyusun prosedur, menjalankan secara deterministik, memverifikasi hasil, dan menyimpan kemampuan untuk dipakai lagi.</p>
+
+    <p>Demo video dan pengiriman Devpost menyusul sebelum 1 Desember. Repositorinya publik: <a href="https://github.com/unuserv01-lab/mobius-android">mobius-android</a> dan <a href="https://github.com/unuserv01-lab/mobius-extension">mobius-extension</a>.</p>
+
+    <div class="evolution-log">
+      <p class="el-label">Evolution Log</p>
+      <p><b>Versi awal — 26 Nov 2026.</b> Pandangan dapat berubah; revisi akan dicatat di sini beserta alasannya. Tulisan lama tidak dihapus — ia adalah jejak bagaimana pemikiran ini berevolusi.</p>
+    </div>
+  </article>
+  <footer class="site">
+    <div class="foot-brand" style="font-size:44px;">RIVALISME<span class="dot">.</span></div>
+    <div class="foot-tag">© 2026</div>
+    <div class="foot-links">
+      <a href="../index.html">Semua tulisan</a>
+      <a href="../about.html">About</a>
+      <a href="https://github.com/unuserv01-lab">GitHub</a>
+    </div>
+  </footer>
+</div>
+<script src="../assets/theme.js"></script>
+</body>
+</html>

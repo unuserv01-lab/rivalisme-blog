@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovelOS Studio Showcase — RIVALISME.</title>
+<meta name="description" content="Showcase interaktif komponen NovelOS: Dashboard, Cast Bible, dan Settings. Tanpa bagian produksi dan Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .show-note { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ash); letter-spacing: .05em; border: 1px dashed var(--line); border-radius: 4px; padding: 12px 14px; margin: 18px 0 26px; }
+  .show-note b { color: var(--gold); font-weight: 500; }
+  /* --- App header, meniru layar NovelOS --- */
+  .app-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 34px 0 8px; }
+  .app-head h1 { font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(38px, 6vw, 56px); line-height: 1.05; }
+  .app-head .sub { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: var(--gold); margin-top: 8px; }
+  .budget-pill { font-family: 'JetBrains Mono', monospace; text-align: right; border: 1px solid var(--gold); border-radius: 6px; padding: 10px 14px; color: var(--bone); white-space: nowrap; }
+  .budget-pill .lbl { display: block; font-size: 10px; letter-spacing: .22em; color: var(--gold); margin-bottom: 4px; }
+  .budget-pill .val { font-size: 15px; }
+  /* --- Tabs ala bottom-nav aplikasi --- */
+  .app-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 22px 0 28px; overflow-x: auto; }
+  .app-tabs button { appearance: none; background: none; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--ash); padding: 12px 16px 10px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .app-tabs button:hover { color: var(--bone); }
+  .app-tabs button.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  /* --- Elemen aplikasi --- */
+  .sec-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin: 6px 0 18px; }
+  .honest { border: 1px solid var(--gold); border-radius: 6px; padding: 16px 18px; margin-bottom: 30px; background: rgba(199,164,106,.05); }
+  .honest .t { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: var(--gold); margin-bottom: 6px; }
+  .honest p { font-size: 14px; color: var(--bone); line-height: 1.6; }
+  .proj-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .proj-head h2 { font-family: 'Newsreader', serif; font-weight: 500; font-size: 26px; }
+  .proj-head .count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ash); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .chips button { appearance: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ash); background: var(--graphite); border: 1px solid var(--line); border-radius: 20px; padding: 7px 14px; }
+  .chips button.active { color: var(--obsidian); background: var(--gold); border-color: var(--gold); }
+  .cards { display: grid; gap: 16px; }
+  .pcard { background: var(--graphite); border: 1px solid var(--line); border-radius: 8px; padding: 22px 22px 18px; }
+  .pcard .top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .pcard .code { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: var(--gold); }
+  .pill { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; border: 1px solid var(--line); border-radius: 20px; padding: 4px 10px; color: var(--bone); white-space: nowrap; }
+  .pill.outlining { color: var(--gold); border-color: var(--gold); }
+  .pill.publishing { color: #7FB069; border-color: #7FB069; }
+  .pill.approval { color: var(--slate); border-color: var(--slate); }
+  .pcard h3 { font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(26px, 4vw, 34px); line-height: 1.15; margin: 10px 0 8px; }
+  .pcard .premise { font-size: 15px; color: var(--ash); line-height: 1.6; margin-bottom: 14px; }
+  .bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-bottom: 14px; }
+  .bar i { display: block; height: 100%; background: var(--gold); }
+  .meta-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .meta-chips span { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .06em; color: var(--bone); border: 1px solid var(--line); border-radius: 4px; padding: 5px 9px; }
+  .meta-chips span.dim { color: var(--ash); }
+  /* Cast Bible */
+  .cast-group { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin: 26px 0 12px; }
+  .cast-group:first-child { margin-top: 6px; }
+  .ccard { background: var(--graphite); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .ccard .nm { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .ccard h3 { font-family: 'Newsreader', serif; font-weight: 500; font-size: 24px; }
+  .ccard .role { font-size: 13px; color: var(--ash); margin: 2px 0 10px; }
+  .ccard .rows { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.9; color: var(--bone); }
+  .ccard .rows b { color: var(--ash); font-weight: 400; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1px solid rgba(255,255,255,.25); }
+  /* Settings */
+  .srow { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; padding: 15px 2px; border-bottom: 1px solid var(--line); }
+  .srow .k { font-size: 14px; }
+  .srow .v { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gold); text-align: right; }
+  .srow .v small { display: block; color: var(--ash); font-size: 11px; margin-top: 2px; }
+  .snote { font-size: 13px; color: var(--ash); margin-top: 18px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><img class="mark" src="logo-mark.svg" alt="">RIVALISME<span class="dot">.</span></a>
+    <nav class="main">
+      <a href="index.html">Home</a>
+      <a href="index.html#segera">Ecosystem</a>
+      <a href="index.html#thoughts">Laboratory</a>
+      <a href="index.html#thoughts">Archive</a>
+      <a href="panteon.html">Panteon</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <div class="wrap-narrow" style="max-width: 860px;">
+    <p class="back" style="margin-top: 26px;"><a href="index.html">← Semua tulisan</a></p>
+    <span class="cat-label cat-atelier">Atelier — Interactive Showcase</span>
+
+    <div class="app-head">
+      <div>
+        <h1>NovelOS</h1>
+        <p class="sub">Rivalism • Local Studio Prototype</p>
+      </div>
+      <div class="budget-pill"><span class="lbl">Budget Guard</span><span class="val">$0.00 / $0.00</span></div>
+    </div>
+
+    <p class="show-note"><b>SHOWCASE STATIS.</b> Komponen dan data di halaman ini diambil dari seed NovelOS — bukan aplikasi live. Bagian produksi (pipeline) dan Studio tidak ditampilkan di sini, sesuai keputusan. Aplikasi Android-nya: <a href="https://github.com/unuserv01-lab/new-novelos">unuserv01-lab/new-novelos</a>.</p>
+
+    <div class="app-tabs" role="tablist">
+      <button class="active" data-panel="p-dashboard" role="tab">Dashboard</button>
+      <button data-panel="p-bible" role="tab">Cast Bible</button>
+      <button data-panel="p-settings" role="tab">Settings</button>
+    </div>
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="panel active" id="p-dashboard">
+      <p class="sec-kicker">Studio Overview // Mock-First</p>
+
+      <div class="honest">
+        <p class="t">⚠ HONEST LIMITS — NOT PRODUCTION-READY</p>
+        <p>Disciplined foundation. Consistency unproven; live AI/TTS unverified.</p>
+      </div>
+
+      <div class="proj-head">
+        <h2>Projects (4)</h2>
+        <span class="count">2 Active Episodes</span>
+      </div>
+
+      <div class="chips" id="filter-chips">
+        <button class="active" data-filter="all">All (4)</button>
+        <button data-filter="novel">Novels (2)</button>
+        <button data-filter="manhwa">Manhwa (1)</button>
+        <button data-filter="video">Video (1)</button>
+      </div>
+
+      <div class="cards">
+        <article class="pcard" data-kind="novel">
+          <div class="top"><span class="code">📖 NOS-001 • NOVEL (v0)</span><span class="pill outlining">OUTLINING</span></div>
+          <h3>Grave of Butterflies</h3>
+          <p class="premise">An archivist in a drowned sanctuary catalogs memories trapped in glass moths before the tide erases the city.</p>
+          <div class="bar"><i style="width: 0%"></i></div>
+          <div class="meta-chips"><span>0/12 CHAPTERS</span><span class="dim">NOVEL OS WRITING ROOM (V0)</span><span class="dim">5 Writing Room Agents</span></div>
+        </article>
+
+        <article class="pcard" data-kind="novel">
+          <div class="top"><span class="code">📖 NOS-002 • NOVEL (v0)</span><span class="pill publishing">PUBLISHING</span></div>
+          <h3>The Prisoner&rsquo;s Gambit</h3>
+          <p class="premise">A disgraced tactician inside an orbital penitentiary trades chess moves for faction secrets to survive 30 cycles.</p>
+          <div class="bar"><i style="width: 10%"></i></div>
+          <div class="meta-chips"><span>3/30 CHAPTERS</span><span class="dim">FIZZO</span></div>
+        </article>
+
+        <article class="pcard" data-kind="manhwa">
+          <div class="top"><span class="code">▦ V1-MANHWA</span><span class="pill approval">AWAITING APPROVAL</span></div>
+          <h3>Regresi Sang Pedang</h3>
+          <p class="premise">Setelah dikhianati di puncak menara, pendekar Kael kembali ke sepuluh tahun lalu sebelum Gerbang Besi runtuh.</p>
+          <div class="bar"><i style="width: 100%"></i></div>
+          <div class="meta-chips"><span>12/12 PANELS</span><span class="dim">VERTICAL MANHWA 9:16</span></div>
+        </article>
+
+        <article class="pcard" data-kind="video">
+          <div class="top"><span class="code">▶ V2-VIDEO</span><span class="pill approval">AWAITING APPROVAL</span></div>
+          <h3>Zeno / Achilles</h3>
+          <p class="premise">Paradoks gerak Zeno bertemu Achilles di lintasan debu Olympia — apakah langkah tercepat dapat mengejar jarak tak terhingga?</p>
+          <div class="bar"><i style="width: 100%"></i></div>
+          <div class="meta-chips"><span>6/6 SHOTS</span><span class="dim">NARRATED VIDEO (YOUTUBE SHORTS TARGET)</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= CAST BIBLE ================= -->
+    <section class="panel" id="p-bible">
+      <p class="sec-kicker">Cast Bible // Consistency: UNPROVEN</p>
+
+      <p class="cast-group">Regresi Sang Pedang — V1 Manhwa</p>
+      <article class="ccard">
+        <div class="nm"><h3>Kael</h3><span class="pill outlining">UNPROVEN</span></div>
+        <p class="role">Protagonist / Swordsman Regressor</p>
+        <div class="rows">
+          <div><b>Voice</b> — id-ID-ArdiNeural</div>
+          <div><b>Palette</b> — <span class="swatch" style="background:#C7A46A"></span>#C7A46A</div>
+          <div><b>Reference</b> — KAEL_REF_V0 (Placeholder)</div>
+        </div>
+      </article>
+      <article class="ccard">
+        <div class="nm"><h3>Vorn</h3><span class="pill outlining">UNPROVEN</span></div>
+        <p class="role">Antagonist / Iron Gate Commander</p>
+        <div class="rows">
+          <div><b>Voice</b> — id-ID-ArdiNeural</div>
+          <div><b>Palette</b> — <span class="swatch" style="background:#9E4743"></span>#9E4743</div>
+          <div><b>Reference</b> — VORN_REF_V0 (Placeholder)</div>
+        </div>
+      </article>
+      <article class="ccard">
+        <div class="nm"><h3>Lyra</h3><span class="pill outlining">UNPROVEN</span></div>
+        <p class="role">Arcane Witness / Chrono Weaver</p>
+        <div class="rows">
+          <div><b>Voice</b> — id-ID-GadisNeural</div>
+          <div><b>Palette</b> — <span class="swatch" style="background:#6D8F9E"></span>#6D8F9E</div>
+          <div><b>Reference</b> — LYRA_REF_V0 (Placeholder)</div>
+        </div>
+      </article>
+
+      <p class="cast-group">Zeno / Achilles — V2 Video</p>
+      <article class="ccard">
+        <div class="nm"><h3>Achilles</h3><span class="pill outlining">UNPROVEN</span></div>
+        <p class="role">Hero / Swift Runner</p>
+        <div class="rows">
+          <div><b>Voice</b> — id-ID-ArdiNeural</div>
+          <div><b>Palette</b> — <span class="swatch" style="background:#C7A46A"></span>#C7A46A</div>
+          <div><b>Reference</b> — ACHILLES_REF_V0 (Placeholder)</div>
+          <div><b>Known flaw</b> — face and clothes change between frames.</div>
+        </div>
+      </article>
+      <article class="ccard">
+        <div class="nm"><h3>Zeno</h3><span class="pill outlining">UNPROVEN</span></div>
+        <p class="role">Philosopher / Paradox Architect</p>
+        <div class="rows">
+          <div><b>Voice</b> — id-ID-ArdiNeural</div>
+          <div><b>Palette</b> — <span class="swatch" style="background:#8E877B"></span>#8E877B</div>
+          <div><b>Reference</b> — ZENO_REF_V0 (Placeholder)</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section class="panel" id="p-settings">
+      <p class="sec-kicker">Settings // Mock-First Defaults</p>
+
+      <div class="srow"><span class="k">Text provider</span><span class="v">MOCK<small>Deterministic Local — live-verified</small></span></div>
+      <div class="srow"><span class="k">Image provider</span><span class="v">MOCK<small>Procedural Gradient — live-verified</small></span></div>
+      <div class="srow"><span class="k">TTS provider</span><span class="v">MOCK TTS<small>Silent + Est. Duration — live-verified</small></span></div>
+      <div class="srow"><span class="k">Video provider</span><span class="v">KEN BURNS FALLBACK<small>Still frames + zoom/pan — NOT real AI video</small></span></div>
+      <div class="srow"><span class="k">Budget limit (BudgetGuard)</span><span class="v">$0.00<small>Reserve before any API call; $0.00 default</small></span></div>
+      <div class="srow"><span class="k">Max regen attempts</span><span class="v">3<small>Old versions are preserved</small></span></div>
+      <div class="srow"><span class="k">Default voice</span><span class="v">id-ID-ArdiNeural</span></div>
+      <div class="srow"><span class="k">Gemini API key</span><span class="v">Not configured<small>Stored locally only, masked — never shipped</small></span></div>
+      <div class="srow"><span class="k">OpenRouter API key</span><span class="v">Not configured<small>Stored locally only, masked — never shipped</small></span></div>
+
+      <p class="snote">Provider AI (Gemini / OpenRouter) bersifat opt-in dan belum terverifikasi live. Veo, Kling, dan Wan berstatus disabled — jalur video AI asli belum diimplementasikan. Yang jalan hari ini: mock, Ken Burns fallback, dan — segera — gambar tangan.</p>
+      <p class="snote">Baca rencananya: <a href="posts/fitur-gambar-pen-novelos.html">NovelOS: Menggambar dengan Pen di Dalam Studio</a>.</p>
+    </section>
+  </div>
+
+  <footer class="site">
+    <div class="foot-brand">RIVALISME<span class="dot">.</span></div>
+    <div class="foot-tag">© 2026</div>
+    <div class="foot-links">
+      <a href="index.html">Semua tulisan</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/unuserv01-lab/new-novelos">NovelOS di GitHub</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // Tabs: Dashboard / Cast Bible / Settings
+  var tabs = document.querySelectorAll('.app-tabs button');
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tabs.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+      document.getElementById(btn.getAttribute('data-panel')).classList.add('active');
+    });
+  });
+  // Filter proyek: All / Novels / Manhwa / Video
+  var chips = document.querySelectorAll('#filter-chips button');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      document.querySelectorAll('.pcard').forEach(function (card) {
+        card.style.display = (f === 'all' || card.getAttribute('data-kind') === f) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

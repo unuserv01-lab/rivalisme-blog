@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script>try{var __t=localStorage.getItem('rivalisme-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t);}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovelOS: Menggambar dengan Pen di Dalam Studio — RIVALISME.</title>
+<meta name="description" content="Rencana fitur gambar pen di dalam NovelOS: jalur art ketiga HAND_DRAWN, di samping MOCK dan AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap-narrow">
+  <p class="back"><a href="../index.html">← Semua tulisan</a> &nbsp; <button class="theme-toggle" id="themeToggle" type="button">☾ Gelap</button></p>
+  <article class="post">
+    <span class="cat-label cat-atelier">Atelier — Visual Craft</span>
+    <h1>NovelOS: Menggambar dengan Pen di Dalam Studio</h1>
+    <div class="meta"><span class="read">27 Nov 2026</span><span>5 menit baca</span><span>Feature Plan</span></div>
+
+    <p>Panel-panel NovelOS hari ini masih berupa gradient prosedural — mock. Provider gambar AI belum terverifikasi live, dan konsistensi karakter berstatus UNPROVEN: muka Kael bisa berubah-ubah antar frame. Saya sendiri menggambar potret pena; jadi pertanyaannya bukan “kapan AI-nya jadi”, melainkan “kenapa tidak saya gambar saja panelnya?”</p>
+
+    <h2><span class="num">01 /</span> Panel yang masih kosong</h2>
+    <p>NovelOS punya dua jalur art: MOCK (gradient, $0.00) dan AI (Gemini/OpenRouter, opt-in, belum live). Keduanya tidak menyelesaikan masalah yang sama: mock bukan gambar sungguhan, dan AI belum bisa dipercaya menjaga satu wajah tetap sama di dua belas panel. Sementara itu, alat gambarnya sudah ada di tangan saya — pena.</p>
+
+    <h2><span class="num">02 /</span> Tiga jalur art</h2>
+    <p>Fitur gambar menambah jalur ketiga: HAND_DRAWN. Tuan membuka satu panel, menggambar dengan pen, menyimpan — dan gambar itu menjadi art panel tersebut, dengan biaya $0.00. Keyframe yang digambar tangan tidak akan berubah mukanya, karena yang menggambar adalah orang yang sama.</p>
+    <p>Ini membuat aplikasi berguna penuh bahkan sebelum provider AI jalan: satu episode bisa selesai hanya dengan tangan dan narasi.</p>
+
+    <h2><span class="num">03 /</span> Cara kerja</h2>
+    <p>Di tab Storyboard, tiap panel punya tombol “Gambar”. Kanvas terbuka penuh layar mengikuti ukuran panel — v1 800x1600 (9:16). Toolbar-nya sederhana: kuas, penghapus, warna, ukuran, opacity, undo, redo, simpan.</p>
+    <p>Stylus didukung penuh: tekanan mengatur ketebalan goresan, kemiringan ikut terbaca, dan telapak tangan diabaikan saat pen terdeteksi. Gambar yang disimpan tercatat sebagai versi art baru panel itu; saat export PDF/PNG, yang tercetak adalah gambar tangan — bukan gradient. Dialog dan narasi tetap digambar di atasnya, tidak dibakar ke art. Dan seperti edit naskah, mengedit gambar membatalkan approval lama: episode harus disetujui ulang sebelum export.</p>
+
+    <h2><span class="num">04 /</span> Yang dibangun dulu, yang menyusul</h2>
+    <p>MVP (P0): satu layer, kuas + penghapus, warna/ukuran/opacity, undo/redo, simpan-muat, dan integrasi export. Perkiraan 2–3 hari kerja fokus.</p>
+    <p>P1: multi-layer, tekanan dan kemiringan stylus penuh, zoom dan pan dua jari, stabilizer garis, eyedropper, dan impor gambar referensi sebagai layer bawah.</p>
+    <p>P2: blend mode, mode simetri untuk wajah dan pose, rekaman timelapse goresan, dan kuas tekstur.</p>
+    <p>Yang tidak dibuat: bukan clone penuh Ibis Paint. Tidak ada filter AI, tidak ada sinkronisasi cloud, tidak ada impor PSD, dan tidak ada animasi di dalam kanvas — animasi tetap jalur Veo/Flow/aplikasi Gemini.</p>
+
+    <h2 class="critique"><span class="num">05 /</span> Yang jujur saja belum ada</h2>
+    <p>Ini masih rencana. Belum ada satu baris kode kanvas pun yang ditulis, belum ada stylus yang dites, dan performa dengan ratusan goresan belum terbukti di HP. Empat keputusan masih terbuka: apakah jari boleh menggambar atau hanya pen; apakah multi-layer masuk MVP atau menunggu P1; resolusi kanvas v2; dan kapan impor referensi masuk. Jawaban atas empat itu menentukan isi MVP.</p>
+
+    <blockquote>Konsistensi bukan soal mesin yang lebih pintar — kadang soal tangan yang menggambar sendiri.</blockquote>
+
+    <p>Rencana teknis lengkapnya (struktur data, integrasi pipeline, risiko, dan estimasi) tersimpan sebagai catatan kerja; tulisan ini adalah versi editorialnya. Lihat komponennya langsung: <a href="../novelos-showcase.html">NovelOS Studio Showcase</a> — Dashboard, Cast Bible, dan Settings, tanpa bagian produksi.</p>
+
+    <div class="evolution-log">
+      <p class="el-label">Evolution Log</p>
+      <p><b>Versi awal — 27 Nov 2026.</b> Rencana fitur; belum dibangun. Pandangan dapat berubah; revisi akan dicatat di sini beserta alasannya. Tulisan lama tidak dihapus — ia adalah jejak bagaimana pemikiran ini berevolusi.</p>
+    </div>
+  </article>
+  <footer class="site">
+    <div class="foot-brand" style="font-size:44px;">RIVALISME<span class="dot">.</span></div>
+    <div class="foot-tag">© 2026</div>
+    <div class="foot-links">
+      <a href="../index.html">Semua tulisan</a>
+      <a href="../about.html">About</a>
+      <a href="https://github.com/unuserv01-lab">GitHub</a>
+    </div>
+  </footer>
+</div>
+<script src="../assets/theme.js"></script>
+</body>
+</html>
