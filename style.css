@@ -600,13 +600,18 @@ figure.panteon-card h2 { font-weight: 400; letter-spacing: 0; }
 
 /* ---------- Pintu masuk interaktif: Gajah Mada 360° ----------
    Lapisan penuh layar di atas blog. Geser = patung berputar (48 frame),
-   klik/ketuk 2x = patung pecah, intro tersibak ke atas. */
+   klik/ketuk 2x = patung pecah, intro tersibak ke atas.
+   v9.2 (29 Nov 2026): frame BARU dari video rotasi portrait 478x850 —
+   panggungnya portrait, bukan lagi 16:9. Lebarnya dibatasi tiga hal:
+   92vw (ponsel), tinggi viewport minus ruang hint, dan 478px (resolusi
+   asli frame, tanpa upscale). Jadi patung tampil utuh di desktop
+   (tengah, latar hitam) maupun ponsel (memenuhi lebar). */
 #intro { position: fixed; inset: 0; z-index: 10; background: #050505;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
   font-family: 'Courier Prime','Special Elite',monospace; color: #F2EDE3;
   transition: transform .9s cubic-bezier(.7,0,.2,1); }
 #intro.gone { transform: translateY(-100%); }
-#viewer { position: relative; width: min(92vw,720px); aspect-ratio: 16/9; touch-action: none;
+#viewer { position: relative; width: min(92vw, calc((100vh - 110px) * 0.5624), 478px); aspect-ratio: 478 / 850; touch-action: none;
   cursor: grab; user-select: none; -webkit-user-select: none; }
 #viewer.dragging { cursor: grabbing; }
 #frame { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
