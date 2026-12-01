@@ -77,8 +77,8 @@
     <nav class="main">
       <a href="index.html">Home</a>
       <a href="index.html#segera">Ecosystem</a>
-      <a href="index.html#thoughts">Laboratory</a>
-      <a href="index.html#thoughts">Archive</a>
+      <a href="jelajahi.html">Laboratory</a>
+      <a href="index.html#archive">Archive</a>
       <a href="panteon.html">Panteon</a>
       <a href="about.html">About</a>
     </nav>
@@ -163,6 +163,7 @@
     <!-- ================= CAST BIBLE ================= -->
     <section class="panel" id="p-bible">
       <p class="sec-kicker">Cast Bible // Consistency: UNPROVEN</p>
+      <div id="castBody">
 
       <p class="cast-group">Regresi Sang Pedang — V1 Manhwa</p>
       <article class="ccard">
@@ -213,11 +214,13 @@
           <div><b>Reference</b> — ZENO_REF_V0 (Placeholder)</div>
         </div>
       </article>
+      </div>
     </section>
 
     <!-- ================= SETTINGS ================= -->
     <section class="panel" id="p-settings">
       <p class="sec-kicker">Settings // Mock-First Defaults</p>
+      <div id="settingsBody">
 
       <div class="srow"><span class="k">Text provider</span><span class="v">MOCK<small>Deterministic Local — live-verified</small></span></div>
       <div class="srow"><span class="k">Image provider</span><span class="v">MOCK<small>Procedural Gradient — live-verified</small></span></div>
@@ -231,6 +234,7 @@
 
       <p class="snote">Provider AI (Gemini / OpenRouter) bersifat opt-in dan belum terverifikasi live. Veo, Kling, dan Wan berstatus disabled — jalur video AI asli belum diimplementasikan. Yang jalan hari ini: mock, Ken Burns fallback, dan — segera — gambar tangan.</p>
       <p class="snote">Baca rencananya: <a href="posts/fitur-gambar-pen-novelos.html">NovelOS: Menggambar dengan Pen di Dalam Studio</a>.</p>
+      </div>
     </section>
   </div>
 
@@ -245,31 +249,6 @@
   </footer>
 </div>
 
-<script>
-(function () {
-  // Tabs: Dashboard / Cast Bible / Settings
-  var tabs = document.querySelectorAll('.app-tabs button');
-  tabs.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      tabs.forEach(function (b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
-      document.getElementById(btn.getAttribute('data-panel')).classList.add('active');
-    });
-  });
-  // Filter proyek: All / Novels / Manhwa / Video
-  var chips = document.querySelectorAll('#filter-chips button');
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      chips.forEach(function (c) { c.classList.remove('active'); });
-      chip.classList.add('active');
-      var f = chip.getAttribute('data-filter');
-      document.querySelectorAll('.pcard').forEach(function (card) {
-        card.style.display = (f === 'all' || card.getAttribute('data-kind') === f) ? '' : 'none';
-      });
-    });
-  });
-})();
-</script>
+<script src="assets/showcase.js"></script>
 </body>
 </html>

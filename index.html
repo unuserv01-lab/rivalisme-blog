@@ -26,7 +26,7 @@
     <nav class="main">
       <a href="index.html">Home</a>
       <a href="#segera">Ecosystem</a>
-      <a href="#categories">Laboratory</a>
+      <a href="jelajahi.html">Laboratory</a>
       <a href="#archive">Archive</a>
       <a href="panteon.html">Panteon</a>
       <a href="about.html">About</a>
@@ -44,7 +44,7 @@
       <p class="wordplay">Rival is Me, sekadar permainan kata.</p>
       <p class="desc">A personal archive of ideas, experiments, philosophies and systems. Independent thinking · Experimental engineering · Systems &amp; civilization.</p>
       <div class="actions">
-        <a class="btn-explore" href="#categories" id="exploreBtn">Explore the Archive <span class="arr"></span></a>
+        <a class="btn-explore" href="jelajahi.html">Explore the Archive <span class="arr"></span></a>
         <span class="scroll-hint">Scroll <span class="arr"></span></span>
       </div>
     </div>
@@ -84,48 +84,6 @@
 
       <p class="m-close">RIVALISME.<br>Not against the world alone, but against the limits of <em>my own understanding.</em></p>
       <p class="m-welcome">Selamat datang di RivalismeUniverse.</p>
-    </div>
-  </section>
-
-  <section id="categories" hidden>
-    <div class="sec-label">Jelajahi <span class="count">/ 04</span></div>
-    <div class="grid-thoughts">
-      <article class="card">
-        <figure class="cat-fig">
-          <img src="assets/hero-statue.webp" data-light="assets/hero-statue.webp" data-dark="assets/hero-statue-hitam.webp" alt="Thoughts — patung klasik">
-        </figure>
-        <span class="cat-label cat-atelier">Thoughts — Philosophy</span>
-        <h3><a href="index.html#segera">Thoughts</a></h3>
-        <p class="ex">Tulisan harian tentang filsafat dan pemikiran gabut.</p>
-        <div class="meta"><span class="read">Segera</span></div>
-      </article>
-      <article class="card lab-cyber">
-        <figure class="cat-fig">
-          <img src="assets/laboratory-mobius-wireframe.jpg" alt="Laboratory — patung wireframe MOBIUS">
-        </figure>
-        <span class="cat-label cat-lab">Laboratory — Engineering</span>
-        <h3><a href="posts/post.html?slug=mobius-agen-ai-di-hp-sendiri">Laboratory</a></h3>
-        <p class="ex">Proyek GitHub dan eksperimen: MOBIUS, Sigma, NovelOS, dan yang lain.</p>
-        <div class="meta"><span class="read">2 tulisan</span></div>
-      </article>
-      <article class="card">
-        <figure class="cat-fig">
-          <img src="assets/gajah-mada-atlas-rivalisme-krem.webp" data-light="assets/gajah-mada-atlas-rivalisme-krem.webp" data-dark="assets/gajah-mada-atlas-rivalisme.webp" alt="Ecosystem — Gajah Mada menyunggi bumi RivalismeUniverse">
-        </figure>
-        <span class="cat-label cat-lab">Ecosystem — Systems</span>
-        <h3><a href="index.html#segera">Ecosystem</a></h3>
-        <p class="ex">Sistem, ekonomi, dan peradaban — gagasan tentang dunia yang dibangun ulang.</p>
-        <div class="meta"><span class="read">Segera</span></div>
-      </article>
-      <article class="card">
-        <figure class="cat-fig">
-          <img src="assets/creativity-gatotkaca-krem.webp" data-light="assets/creativity-gatotkaca-krem.webp" data-dark="assets/creativity-gatotkaca.webp" alt="Creativity — Gatotkaca membunuh ular, patung marmer">
-        </figure>
-        <span class="cat-label cat-atelier">Creativity — Art</span>
-        <h3><a href="novelos-showcase.html">Creativity</a></h3>
-        <p class="ex">Art dan imajinasi: puisi, gambar tangan, musik, dan karya visual.</p>
-        <div class="meta"><span class="read">Showcase</span></div>
-      </article>
     </div>
   </section>
 
@@ -275,21 +233,8 @@
   });
 })();
 </script>
-<script>
-(function(){
-  var c = document.getElementById('categories');
-  function reveal(e){
-    if (e) e.preventDefault();
-    c.hidden = false;
-    c.scrollIntoView({behavior:'smooth'});
-  }
-  document.getElementById('exploreBtn').addEventListener('click', reveal);
-  document.querySelectorAll('a[href="#categories"]').forEach(function(a){
-    a.addEventListener('click', reveal);
-  });
-})();
-</script>
 <script src="assets/archive.js"></script>
+<script src="assets/segera.js"></script>
 <script src="assets/theme.js"></script>
 </body>
 </html>
