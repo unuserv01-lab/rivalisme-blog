@@ -83,3 +83,167 @@ collections:
         fields:
           - { name: title, label: Judul, widget: string }
           - { name: body, label: Isi, widget: markdown }
+  - name: categories
+    label: Kartu Kategori (Jelajahi)
+    description: >-
+      Empat kartu di halaman Jelajahi (jelajahi.html) — yang dibuka tombol
+      "Explore the Archive". Urutan kartu = urutan di sini. Gambar diisi
+      path file yang sudah ada di repo, contoh:
+      assets/hero-statue.webp. Kosongkan "Gambar gelap" kalau kartunya
+      hanya punya satu gambar.
+    files:
+      - name: categories
+        label: Kartu kategori
+        file: data/categories.json
+        fields:
+          - name: cards
+            label: Kartu
+            widget: list
+            fields:
+              - { name: title, label: Judul kartu, widget: string }
+              - { name: label, label: Label kategori, widget: string, hint: "Contoh: Laboratory — Engineering" }
+              - name: label_class
+                label: Warna label
+                widget: select
+                options:
+                  - { label: "Laboratory (biru)", value: "cat-lab" }
+                  - { label: "Atelier (emas)", value: "cat-atelier" }
+              - { name: link, label: Tujuan klik, widget: string, hint: "Contoh: novelos-showcase.html atau index.html#segera" }
+              - { name: image, label: Gambar (tema terang), widget: string, hint: "Path di repo, contoh: assets/hero-statue.webp" }
+              - { name: image_dark, label: Gambar gelap (tema gelap), widget: string, required: false, hint: "Kosongkan kalau tidak ada versi gelap" }
+              - { name: alt, label: Teks alt gambar, widget: string, required: false }
+              - { name: excerpt, label: Deskripsi singkat, widget: text }
+              - { name: badge, label: Lencana (mis. Segera / 2 tulisan), widget: string }
+              - name: card_class
+                label: Gaya kartu
+                widget: select
+                options:
+                  - { label: "Biasa", value: "card" }
+                  - { label: "Laboratory (gelap/siber)", value: "card lab-cyber" }
+  - name: segera
+    label: Dalam Perjalanan (Segera)
+    description: >-
+      Baris-baris di seksi "Dalam Perjalanan" beranda (index.html#segera).
+      Urutan baris = urutan di sini.
+    files:
+      - name: segera
+        label: Baris Segera
+        file: data/segera.json
+        fields:
+          - name: rows
+            label: Baris
+            widget: list
+            fields:
+              - { name: title, label: Judul, widget: string }
+              - { name: text, label: Deskripsi, widget: text }
+              - { name: tag, label: Lencana, widget: string, hint: "Biasanya: Segera" }
+  - name: panteon
+    label: Halaman Panteon
+    description: >-
+      Isi halaman Panteon (panteon.html): judul, pengantar, sembilan tokoh,
+      dan catatan penutup. Gambar tokoh diisi path yang sudah ada di repo
+      (assets/panteon-light/... untuk tema terang, assets/panteon/... untuk
+      tema gelap). Centang "Tinggi" untuk tokoh Punakawan (kartu tegak).
+    files:
+      - name: panteon
+        label: Isi Panteon
+        file: data/panteon.json
+        fields:
+          - { name: kicker, label: Kicker (mis. Panteon Nusantara), widget: string }
+          - { name: section, label: Seksi (mis. Galeri), widget: string }
+          - { name: judul_baris_1, label: Judul baris 1, widget: string, hint: "Contoh: Tokoh Nusantara," }
+          - { name: judul_baris_2, label: Judul baris 2, widget: string, hint: "Contoh: dipahat seperti dewa Yunani." }
+          - { name: judul_emas, label: Kata yang berwarna emas, widget: string, hint: "Harus sama persis dengan sebagian judul baris 2, contoh: dewa Yunani." }
+          - { name: lede, label: Pengantar, widget: text }
+          - { name: note, label: Catatan penutup, widget: text }
+          - name: figures
+            label: Tokoh
+            widget: list
+            fields:
+              - { name: num, label: Nomor Romawi (I, II, ...), widget: string }
+              - { name: name, label: Nama tokoh, widget: string }
+              - { name: title, label: Gelar (mis. Kesatria), widget: string }
+              - { name: line, label: Deskripsi satu baris, widget: text }
+              - { name: image_light, label: Gambar (tema terang), widget: string }
+              - { name: image_dark, label: Gambar (tema gelap), widget: string }
+              - { name: featured, label: Kartu besar (Arjuna), widget: boolean, default: false }
+              - { name: tall, label: Kartu tegak (Punakawan), widget: boolean, default: false }
+  - name: showcase
+    label: Showcase NovelOS
+    description: >-
+      Isi halaman Showcase (novelos-showcase.html): proyek, tokoh Cast
+      Bible, dan baris Settings. Judul "Projects (N)" dan angka filter
+      dihitung otomatis dari jumlah proyek — tidak perlu diisi manual.
+    files:
+      - name: showcase
+        label: Isi Showcase
+        file: data/showcase.json
+        fields:
+          - { name: title, label: Judul (mis. NovelOS), widget: string }
+          - { name: subtitle, label: Subjudul, widget: string }
+          - { name: budget_label, label: Label budget, widget: string }
+          - { name: budget_value, label: Nilai budget, widget: string }
+          - { name: note_html, label: Catatan showcase (boleh berisi link HTML), widget: text }
+          - { name: honest_title, label: Judul kotak peringatan, widget: string }
+          - { name: honest_text, label: Isi kotak peringatan, widget: text }
+          - { name: projects_count, label: Teks jumlah episode aktif, widget: string, hint: "Contoh: 2 Active Episodes" }
+          - name: filters
+            label: Filter proyek
+            widget: list
+            fields:
+              - { name: label, label: Nama filter (mis. Novels), widget: string }
+              - { name: value, label: Nilai filter, widget: string, hint: "all, novel, manhwa, atau video — harus sama dengan 'Jenis' proyek" }
+          - name: projects
+            label: Proyek
+            widget: list
+            fields:
+              - { name: title, label: Judul proyek, widget: string }
+              - { name: code, label: Kode (mis. NOS-001 • NOVEL (v0)), widget: string }
+              - { name: kind, label: Jenis, widget: select, options: [{ label: "Novel", value: "novel" }, { label: "Manhwa", value: "manhwa" }, { label: "Video", value: "video" }] }
+              - { name: pill, label: Status (mis. OUTLINING), widget: string }
+              - name: pill_class
+                label: Warna status
+                widget: select
+                options:
+                  - { label: "Outlining (emas)", value: "outlining" }
+                  - { label: "Publishing (hijau)", value: "publishing" }
+                  - { label: "Awaiting approval (abu)", value: "approval" }
+              - { name: premise, label: Premis, widget: text }
+              - { name: progress, label: Progres (0–100), widget: number, value_type: int, min: 0, max: 100 }
+              - name: meta
+                label: Baris meta (baris pertama tampil terang, sisanya redup)
+                widget: list
+                field: { name: item, label: Item, widget: string }
+          - { name: cast_title, label: Judul seksi Cast Bible, widget: string }
+          - name: cast_groups
+            label: Grup tokoh (Cast Bible)
+            widget: list
+            fields:
+              - { name: name, label: Nama grup, widget: string, hint: "Contoh: Regresi Sang Pedang — V1 Manhwa" }
+              - name: characters
+                label: Tokoh
+                widget: list
+                fields:
+                  - { name: name, label: Nama, widget: string }
+                  - { name: pill, label: Status (mis. UNPROVEN), widget: string }
+                  - { name: role, label: Peran, widget: string }
+                  - name: rows
+                    label: Baris detail
+                    widget: list
+                    fields:
+                      - { name: k, label: Kunci (mis. Voice), widget: string }
+                      - { name: v, label: Nilai, widget: string }
+                      - { name: swatch, label: "Warna swatch (opsional, mis. #C7A46A)", widget: string, required: false }
+          - { name: settings_title, label: Judul seksi Settings, widget: string }
+          - name: settings
+            label: Baris Settings
+            widget: list
+            fields:
+              - { name: k, label: Kunci, widget: string }
+              - { name: v, label: Nilai, widget: string }
+              - { name: note, label: Catatan kecil, widget: string, required: false }
+          - name: settings_notes
+            label: Catatan bawah Settings
+            widget: list
+            field: { name: item, label: Catatan (boleh berisi link HTML), widget: text }
+
