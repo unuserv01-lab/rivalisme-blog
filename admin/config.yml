@@ -247,3 +247,28 @@ collections:
             widget: list
             field: { name: item, label: Catatan (boleh berisi link HTML), widget: text }
 
+
+  - name: books
+    label: Buku
+    label_singular: Buku
+    description: >-
+      Buku interaktif (sampul + daftar isi + halaman geser) yang dibaca
+      di halaman buku-*.html. Satu file JSON per buku di data/books.
+      Simpan untuk menerbitkan (otomatis deploy ke Vercel). Halaman
+      baru ditambah di akhir daftar; judul halaman ditulis
+      "Halaman N — Judul".
+    folder: data/books
+    create: true
+    extension: json
+    format: json
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Judul, widget: string }
+      - { name: author, label: Penulis, widget: string, default: "rivalisme" }
+      - { name: cover, label: Sampul, widget: image }
+      - name: pages
+        label: Daftar Halaman
+        widget: list
+        fields:
+          - { name: page_title, label: Judul halaman, widget: string, hint: "Contoh: Halaman 1 — Tak Hingga" }
+          - { name: body, label: Isi, widget: text }
